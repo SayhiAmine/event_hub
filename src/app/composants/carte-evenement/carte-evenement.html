@@ -1,0 +1,38 @@
+<article class="carte" [class.termine]="termine()">
+
+  <app-badge-categorie
+    [categorie]="evenement().categorie">
+  </app-badge-categorie>
+
+  @if (termine()) {
+    <span class="statut-termine">Terminé</span>
+  }
+
+  <h2>{{ evenement().titre }}</h2>
+
+  <p>Club : {{ evenement().club }}</p>
+
+  <p>Date : {{ evenement().date | date:'EEE d MMM y, HH:mm' }}</p>
+
+  <p>Lieu : {{ evenement().lieu }}</p>
+
+  @if (evenement().gratuit) {
+    <span>Gratuit</span>
+  } @else {
+    <span>Payant</span>
+  }
+
+  <button
+    class="btn-favori"
+    [disabled]="!session.connecte()"
+    (click)="ajouterFavori()">
+
+    ♡ Ajouter aux favoris
+
+  </button>
+
+  @if (!session.connecte()) {
+    <small>Connectez-vous pour ajouter aux favoris.</small>
+  }
+
+</article>

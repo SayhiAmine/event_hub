@@ -1,0 +1,22 @@
+<h1>Liste des événements</h1>
+
+<p class="compteur-favoris">
+  ♥ Favoris : {{ nombreFavoris() }}
+</p>
+
+<div class="liste-evenements">
+
+  @for (e of service.evenements(); track e.id) {
+
+    <app-carte-evenement
+      [evenement]="e"
+      (favoriAjoute)="ajouterFavori($event)">
+    </app-carte-evenement>
+
+  } @empty {
+
+    <p>Aucun événement ne correspond à votre recherche</p>
+
+  }
+
+</div>

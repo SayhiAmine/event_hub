@@ -2,4 +2,10 @@
 
 <app-zone-centrale></app-zone-centrale>
 
-<app-footer></app-footer>
+@defer (on viewport) {
+  <app-footer></app-footer>
+} @placeholder {
+  <div class="footer-placeholder">
+    Pied de page
+  </div>
+}
