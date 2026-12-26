@@ -1,1 +1,82 @@
-<p>connexion works!</p>
+<div class="conteneur-connexion">
+
+  <div class="carte-connexion">
+
+    <h1>Connexion</h1>
+
+    <p class="sous-titre">
+      Connectez-vous à votre compte EventHub
+    </p>
+
+    <form [formGroup]="formulaire"
+          (ngSubmit)="seConnecter()">
+
+      <div class="champ">
+
+  <label for="email">Adresse email</label>
+
+  <input
+    id="email"
+    type="email"
+    formControlName="email"
+    placeholder="exemple@iset.tn"
+    autocomplete="email"
+    [class.invalide]="email.invalid && email.touched">
+
+  @if (email.invalid && email.touched) {
+
+    @if (email.hasError('required')) {
+      <small class="erreur">
+        L'adresse email est obligatoire.
+      </small>
+    }
+
+    @else if (email.hasError('email')) {
+      <small class="erreur">
+        L'adresse email est invalide.
+      </small>
+    }
+
+  }
+
+</div>
+
+      <div class="champ">
+
+  <label for="password">Mot de passe</label>
+
+  <input
+    id="password"
+    type="password"
+    formControlName="password"
+    placeholder="Votre mot de passe"
+    autocomplete="current-password"
+    [class.invalide]="password.invalid && password.touched">
+
+  @if (password.invalid && password.touched) {
+
+    @if (password.hasError('required')) {
+      <small class="erreur">
+        Le mot de passe est obligatoire.
+      </small>
+    }
+
+  }
+
+</div>
+@if (erreurConnexion()) {
+
+  <div class="erreur-connexion">
+    {{ erreurConnexion() }}
+  </div>
+
+}
+      <button type="submit" class="btn-connexion">
+        Se connecter
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
