@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-reservation',
-  styleUrl: './reservation.css',
+  imports: [],
   templateUrl: './reservation.html',
+  styleUrl: './reservation.css'
 })
 export class Reservation {
+
 }

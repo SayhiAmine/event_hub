@@ -1,1 +1,123 @@
-<p>detail works!</p>
+<div class="conteneur-detail">
+
+  <a routerLink="/evenements" class="retour">
+    ← Retour aux événements
+  </a>
+
+  @if (evenement(); as e) {
+
+    <article class="detail">
+
+      <app-badge-categorie [categorie]="e.categorie">
+      </app-badge-categorie>
+
+      @if (termine()) {
+        <span class="statut-termine">Terminé</span>
+      }
+
+      <h1>{{ e.titre }}</h1>
+
+      <p class="description">{{ e.description }}</p>
+
+      <div class="informations">
+
+        <p><strong>Club :</strong> {{ e.club }}</p>
+
+        <p>
+          <strong>Date :</strong>
+          {{ e.date | date:'EEEE d MMMM y, HH:mm' }}
+        </p>
+
+        <p><strong>Lieu :</strong> {{ e.lieu }}</p>
+
+        <p><strong>Capacité :</strong> {{ e.capacite }} personnes</p>
+
+        <p>
+          <strong>Tarif :</strong>
+
+          @if (e.gratuit) {
+            <span class="gratuit">Gratuit</span>
+          } @else {
+            <span class="payant">Payant</span>
+          }
+        </p>
+
+      </div>
+<section class="remplissage">
+
+  <h2>Remplissage de l'événement</h2>
+
+  <div class="info-remplissage">
+
+    <span>
+      {{ e.placesReservees }} / {{ e.capacite }} places réservées
+    </span>
+
+    <strong>{{ tauxRemplissage() }} %</strong>
+
+  </div>
+
+  <div class="barre-progression">
+
+    <div class="progression"
+         [style.width.%]="tauxRemplissage()"
+         [class.alerte]="tauxRemplissage() >= 80"
+         [class.complet]="placesRestantes() <= 0">
+    </div>
+
+  </div>
+
+  @if (!termine()) {
+
+    <p class="etat-places"
+       [class.complet]="placesRestantes() <= 0">
+
+      {{ placesRestantes() | etatPlaces }}
+
+    </p>
+
+  }
+
+</section>
+<div class="actions">
+
+  @if (dejaInscrit()) {
+
+    <p class="deja-inscrit">
+      ✓ Vous êtes déjà inscrit
+    </p>
+
+  } @else if (peutReserver()) {
+
+    <a class="btn-reserver"
+       [routerLink]="['/evenements', e.id, 'reserver']">
+
+      Réserver
+
+    </a>
+
+  }
+
+</div>
+    </article>
+
+  } @else {
+
+     <div class="introuvable">
+
+    <h2>Événement introuvable</h2>
+
+    <p>
+      L'événement que vous recherchez n'existe pas
+      ou n'est plus disponible.
+    </p>
+
+    <a routerLink="/evenements" class="btn-retour">
+      Retour à la liste des événements
+    </a>
+
+  </div>
+
+  }
+
+</div>

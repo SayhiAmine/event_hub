@@ -24,8 +24,16 @@ export class Reservations {
   });
 
   ajouter(reservation: Reservation): void {
-    this.reservationsSignal.update(
-      liste => [...liste, reservation]
+    this.reservationsSignal.update(liste => [
+      ...liste,
+      reservation
+    ]);
+  }
+
+  estDejaInscrit(evenementId: number): boolean {
+    return this.mesReservations().some(
+      r => r.evenementId === evenementId
     );
   }
+
 }

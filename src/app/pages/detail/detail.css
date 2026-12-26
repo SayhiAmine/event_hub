@@ -1,0 +1,171 @@
+.conteneur-detail {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.retour {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.retour:hover {
+  text-decoration: underline;
+}
+
+.detail {
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 15px #00000010;
+}
+
+h1 {
+  color: #1e293b;
+  font-size: 30px;
+  margin: 20px 0;
+}
+
+.description {
+  color: #64748b;
+  line-height: 1.8;
+}
+
+.informations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+  padding: 20px;
+  background-color: #f8fafc;
+  border-radius: 10px;
+}
+
+.informations p {
+  margin: 5px 0;
+}
+
+.gratuit {
+  color: #16a34a;
+  font-weight: bold;
+}
+
+.payant {
+  color: #ea580c;
+  font-weight: bold;
+}
+
+.statut-termine {
+  background-color: #64748b;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-left: 10px;
+}
+.remplissage {
+  margin-top: 30px;
+}
+
+.remplissage h2 {
+  color: #1e293b;
+  font-size: 22px;
+}
+
+.info-remplissage {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.barre-progression {
+  width: 100%;
+  height: 18px;
+  background-color: #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progression {
+  height: 100%;
+  background-color: #16a34a;
+  border-radius: 20px;
+  transition: width 0.4s;
+}
+
+.progression.alerte {
+  background-color: #ea580c;
+}
+
+.progression.complet {
+  background-color: #dc2626;
+}
+
+.etat-places {
+  color: #16a34a;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.etat-places.complet {
+  color: #dc2626;
+}
+.actions {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.btn-reserver {
+  display: inline-block;
+  padding: 12px 35px;
+  background-color: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.btn-reserver:hover {
+  background-color: #1d4ed8;
+}
+
+.deja-inscrit {
+  background-color: #dcfce7;
+  color: #15803d;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+.introuvable {
+  text-align: center;
+  padding: 50px 20px;
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+}
+
+.introuvable h2 {
+  color: #dc2626;
+  font-size: 28px;
+}
+
+.introuvable p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.btn-retour {
+  display: inline-block;
+  background-color: #2563eb;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.btn-retour:hover {
+  background-color: #1d4ed8;
+}

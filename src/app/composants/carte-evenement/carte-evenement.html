@@ -1,4 +1,6 @@
 <article class="carte" [class.termine]="termine()">
+<a class="lien-detail"
+     [routerLink]="['/evenements', evenement().id]">
 
   <app-badge-categorie
     [categorie]="evenement().categorie">
@@ -33,6 +35,7 @@
   </p>
 
 }
+</a>
   <button
     class="btn-favori"
     [disabled]="!session.connecte()"

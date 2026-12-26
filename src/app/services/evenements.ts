@@ -11,4 +11,7 @@ export class Evenements {
 
   readonly evenements = this.evenementsSignal.asReadonly();
 
+  getById(id: number): Evenement | undefined {
+    return this.evenements().find(e => e.id === id);
+  }
 }

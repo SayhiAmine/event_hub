@@ -4,11 +4,12 @@ import { DatePipe } from '@angular/common';
 import { BadgeCategorie } from '../badge-categorie/badge-categorie';
 import { Session } from '../../services/session';
 import { EtatPlaces } from '../../pipes/etat-places';
+import { RouterLink } from '@angular/router';
 
 
 @Component({
   selector: 'app-carte-evenement',
-  imports: [DatePipe, BadgeCategorie, EtatPlaces],
+  imports: [DatePipe, BadgeCategorie, EtatPlaces , RouterLink],
   templateUrl: './carte-evenement.html',
   styleUrl: './carte-evenement.css'
 })
