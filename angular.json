@@ -100,13 +100,14 @@
   },
   "schematics": {
     "@schematics/angular:component": {
-      "type": "component"
+      "type": "",
+      "standalone": true
     },
     "@schematics/angular:directive": {
       "type": "directive"
     },
     "@schematics/angular:service": {
-      "type": "service"
+      "type": ""
     },
     "@schematics/angular:guard": {
       "typeSeparator": "."
