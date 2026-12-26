@@ -1,1 +1,238 @@
-<p>reservation works!</p>
+<div class="conteneur-reservation">
+
+  @if (evenement(); as e) {
+
+    <a [routerLink]="['/evenements', e.id]">
+      ← Retour à l'événement
+    </a>
+
+    <h1>Réservation de places</h1>
+
+    <div class="resume-evenement">
+
+      <h2>{{ e.titre }}</h2>
+
+      <p>
+        <strong>Club :</strong> {{ e.club }}
+      </p>
+
+      <p>
+        <strong>Date :</strong>
+        {{ e.date | date:'dd/MM/yyyy HH:mm' }}
+      </p>
+
+      <p>
+        <strong>Lieu :</strong> {{ e.lieu }}
+      </p>
+
+      <p>
+        <strong>Places disponibles :</strong>
+        {{ placesRestantes() }}
+      </p>
+
+    </div>
+@if (reservationReussie()) {
+
+  <div class="confirmation">
+
+    <div class="icone-succes">✓</div>
+
+    <h2>Réservation confirmée !</h2>
+
+    <p>
+      Votre réservation pour l'événement
+      <strong>{{ e.titre }}</strong>
+      a été enregistrée avec succès.
+    </p>
+
+    <p>
+      Nombre de places réservées :
+      <strong>{{ nombrePlacesReservees() }}</strong>
+    </p>
+
+    <div class="actions-confirmation">
+
+      <a
+        routerLink="/mes-reservations"
+        class="btn-mes-reservations">
+
+        Mes réservations
+
+      </a>
+
+      <a
+        routerLink="/evenements"
+        class="btn-retour">
+
+        Retour aux événements
+
+      </a>
+
+    </div>
+
+  </div>
+
+} @else {
+   <form class="formulaire-reservation"
+      [formGroup]="formulaire"
+      (ngSubmit)="reserver()">
+
+  <h2>Vos informations</h2>
+
+  <!-- Nom complet -->
+
+  <div class="champ">
+
+    <label for="nomComplet">Nom complet</label>
+
+    <input
+      id="nomComplet"
+      type="text"
+      formControlName="nomComplet"
+      [class.invalide]="nomComplet.invalid && nomComplet.touched">
+
+    @if (nomComplet.invalid && nomComplet.touched) {
+
+      @if (nomComplet.hasError('required')) {
+        <small class="erreur">
+          Le nom complet est obligatoire.
+        </small>
+      }
+
+      @else if (nomComplet.hasError('nomComplet')) {
+        <small class="erreur">
+          Le nom doit contenir au moins deux mots.
+        </small>
+      }
+
+    }
+
+  </div>
+
+  <!-- Téléphone -->
+
+  <div class="champ">
+
+    <label for="telephone">Téléphone</label>
+
+    <input
+      id="telephone"
+      type="tel"
+      formControlName="telephone"
+      placeholder="22123456"
+      [class.invalide]="telephone.invalid && telephone.touched">
+
+    @if (telephone.invalid && telephone.touched) {
+
+      @if (telephone.hasError('required')) {
+        <small class="erreur">
+          Le téléphone est obligatoire.
+        </small>
+      }
+
+      @else if (telephone.hasError('pattern')) {
+        <small class="erreur">
+          Le téléphone doit contenir exactement 8 chiffres.
+        </small>
+      }
+
+    }
+
+  </div>
+
+  <!-- Nombre de places -->
+
+  <div class="champ">
+
+    <label for="nbPlaces">Nombre de places</label>
+
+    <input
+      id="nbPlaces"
+      type="number"
+      formControlName="nbPlaces"
+      min="1"
+      max="4"
+      step="1"
+      [class.invalide]="nbPlaces.invalid && nbPlaces.touched">
+
+    @if (nbPlaces.invalid && nbPlaces.touched) {
+
+      @if (nbPlaces.hasError('required')) {
+        <small class="erreur">
+          Le nombre de places est obligatoire.
+        </small>
+      }
+
+      @else if (nbPlaces.hasError('min')) {
+        <small class="erreur">
+          Vous devez réserver au moins une place.
+        </small>
+      }
+
+      @else if (nbPlaces.hasError('max')) {
+        <small class="erreur">
+          Vous pouvez réserver au maximum 4 places.
+        </small>
+      }
+
+      @else if (nbPlaces.hasError('nombreEntier')) {
+        <small class="erreur">
+          Le nombre de places doit être entier.
+        </small>
+      }
+
+      @else if (nbPlaces.hasError('placesDisponibles')) {
+        <small class="erreur">
+          Il reste seulement {{ placesRestantes() }} place(s).
+        </small>
+      }
+
+    }
+
+  </div>
+
+  <!-- Acceptation du règlement -->
+
+  <div class="reglement">
+
+    <label>
+      <input
+        type="checkbox"
+        formControlName="acceptation">
+
+      J'accepte le règlement du club.
+    </label>
+
+    @if (acceptation.invalid && acceptation.touched) {
+      <small class="erreur">
+        Vous devez accepter le règlement.
+      </small>
+    }
+
+  </div>
+@if (erreurReservation()) {
+
+  <div class="erreur-reservation">
+
+    {{ erreurReservation() }}
+
+  </div>
+
+}
+  <button type="submit" class="btn-reserver">
+    Confirmer la réservation
+  </button>
+
+</form>
+}
+  } @else {
+
+    <h2>Événement introuvable</h2>
+
+    <a routerLink="/evenements">
+      Retour à la liste
+    </a>
+
+  }
+
+</div>

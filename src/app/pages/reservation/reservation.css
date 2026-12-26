@@ -1,0 +1,175 @@
+.conteneur-reservation {
+  max-width: 750px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+h1 {
+  color: #1e293b;
+  margin-bottom: 25px;
+}
+
+.resume-evenement,
+.informations-utilisateur {
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #2563eb;
+}
+
+p {
+  color: #475569;
+  line-height: 1.8;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+.formulaire-reservation {
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.champ label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.champ input {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.champ input:focus {
+  border-color: #2563eb;
+}
+
+.reglement {
+  margin: 25px 0;
+}
+
+.reglement label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.btn-reserver {
+  width: 100%;
+  padding: 14px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-reserver:hover {
+  background-color: #1d4ed8;
+}
+.erreur {
+  color: #dc2626;
+  font-size: 13px;
+  display: block;
+  margin-top: 5px;
+}
+
+.champ input.invalide {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.champ input.invalide:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+.erreur-reservation {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 15px;
+}
+.confirmation {
+  background-color: white;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 35px;
+  text-align: center;
+}
+
+.icone-succes {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background-color: #dcfce7;
+  color: #16a34a;
+  font-size: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmation h2 {
+  color: #16a34a;
+}
+
+.confirmation p {
+  color: #475569;
+  line-height: 1.8;
+}
+
+.actions-confirmation {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.btn-mes-reservations {
+  background-color: #2563eb;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.btn-retour {
+  border: 1px solid #2563eb;
+  color: #2563eb;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.btn-mes-reservations:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-retour:hover {
+  background-color: #eff6ff;
+}
