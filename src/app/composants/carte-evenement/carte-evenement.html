@@ -21,7 +21,18 @@
   } @else {
     <span>Payant</span>
   }
+@if (!termine()) {
 
+  <p class="etat-places"
+     [class.complet]="placesRestantes() <= 0"
+     [class.alerte]="placesRestantes() > 0 && placesRestantes() < 5"
+     [class.disponible]="placesRestantes() >= 5">
+
+    {{ placesRestantes() | etatPlaces }}
+
+  </p>
+
+}
   <button
     class="btn-favori"
     [disabled]="!session.connecte()"

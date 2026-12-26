@@ -35,3 +35,38 @@ small {
   color: #64748b;
   text-align: center;
 }
+.barre-recherche {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.barre-recherche input {
+  width: 100%;
+  max-width: 500px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.barre-recherche input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+.barre-recherche {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 20px;
+}
+
+.barre-recherche select {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: white;
+  font-size: 16px;
+  cursor: pointer;
+}

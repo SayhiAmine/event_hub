@@ -49,3 +49,24 @@ span {
   font-size: 13px;
   margin-left: 10px;
 }
+.etat-places {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.etat-places.complet {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.etat-places.alerte {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.etat-places.disponible {
+  background-color: #dcfce7;
+  color: #15803d;
+}

@@ -3,10 +3,50 @@
 <p class="compteur-favoris">
   ♥ Favoris : {{ nombreFavoris() }}
 </p>
+<div class="barre-recherche">
 
+  <input
+    type="text"
+    placeholder="Rechercher un événement ou un club..."
+    [(ngModel)]="recherche"
+  >
+
+  <select [(ngModel)]="categorie">
+
+    <option value="toutes">Toutes</option>
+    <option value="atelier">Atelier</option>
+    <option value="conference">Conférence</option>
+    <option value="competition">Compétition</option>
+    <option value="sortie">Sortie</option>
+
+  </select>
+<select [(ngModel)]="tri">
+
+  <option value="dateAsc">
+    Date croissante
+  </option>
+
+  <option value="dateDesc">
+    Date décroissante
+  </option>
+
+  <option value="places">
+    Places restantes
+  </option>
+
+</select>
+
+</div>
+
+<p>Recherche actuelle : {{ recherche }}</p>
 <div class="liste-evenements">
 
-  @for (e of service.evenements(); track e.id) {
+ @for (
+  e of service.evenements()
+    | filtreEvenements:recherche:categorie
+    | triEvenements:tri;
+  track e.id
+) {
 
     <app-carte-evenement
       [evenement]="e"
